@@ -1,0 +1,95 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #f8fafc);
+    margin: 0;
+    padding: 30px;
+}
+
+/* Title */
+h2 {
+    text-align: center;
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+/* Table container (glass style) */
+table {
+    width: 85%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    border-radius: 16px;
+    overflow: hidden;
+    animation: fadeIn 0.6s ease;
+}
+
+/* Header */
+thead {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+thead th {
+    padding: 14px;
+    text-align: left;
+    font-weight: 500;
+}
+
+/* Rows */
+tbody td {
+    padding: 14px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Row hover */
+tbody tr {
+    transition: 0.3s;
+}
+
+tbody tr:hover {
+    background-color: rgba(102,126,234,0.08);
+    transform: scale(1.01);
+}
+
+/* Status */
+.status-submitted {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.status-not {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+/* Link */
+a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    table {
+        width: 95%;
+    }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+
+<h2>Student Dashboard</h2>
+
+<button onclick="logout()">Logout</button>
+
+<table border="1" cellpadding="10" id="dashboardTable">
+    <thead>
+        <tr>
+            <th>Assignment ID</th>
+            <th>Status</th>
+            <th>Submitted At</th>
+            <th>File</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script>
+// Guard: redirect to login if not logged in
+const studentId = localStorage.getItem("student_id");
+const role = localStorage.getItem("role");
+
+if (!studentId) {
+    window.location.href = "/";
+}
+
+async function loadDashboard() {
+    try {
+        const response = await fetch(`/api/dashboard/${studentId}`);
+        const data = await response.json();
+
+        const tableBody = document.querySelector("#dashboardTable tbody");
+        tableBody.innerHTML = "";
+
+        if (!Array.isArray(data) || data.length === 0) {
+            const row = document.createElement("tr");
+            const col = document.createElement("td");
+            col.colSpan = 4;
+            col.innerText = "No submissions found";
+            row.appendChild(col);
+            tableBody.appendChild(row);
+            return;
+        }
+
+        data.forEach(item => {
+            const row = document.createElement("tr");
+
+            // Assignment ID
+            const col1 = document.createElement("td");
+            col1.innerText = item.assignment_id;
+            row.appendChild(col1);
+
+            // Status
+            const col2 = document.createElement("td");
+            col2.innerText = item.status || "Submitted";
+            row.appendChild(col2);
+
+            // Submitted At
+            const col3 = document.createElement("td");
+            const date = item.submitted_at ? new Date(item.submitted_at).toLocaleString() : "-";
+            col3.innerText = date;
+            row.appendChild(col3);
+
+            // File link
+            const col4 = document.createElement("td");
+            if (item.file_url) {
+                const link = document.createElement("a");
+                link.href = item.file_url;
+                link.target = "_blank";
+                link.innerText = "View File";
+                col4.appendChild(link);
+            } else {
+                col4.innerText = "-";
+            }
+
+            row.appendChild(col4);
+            tableBody.appendChild(row);
+        });
+
+    } catch (error) {
+        console.error("Dashboard Error:", error);
+        const tableBody = document.querySelector("#dashboardTable tbody");
+        tableBody.innerHTML = "<tr><td colspan='4'>Error loading data</td></tr>";
+    }
+}
+
+function logout() {
+    localStorage.removeItem("student_id");
+    localStorage.removeItem("role");
+    window.location.href = "/";
+}
+
+loadDashboard();
+</script>
+
+</body>
+</html>

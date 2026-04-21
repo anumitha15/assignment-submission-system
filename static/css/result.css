@@ -1,0 +1,75 @@
+/* Page background */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
+
+/* Center container */
+.container {
+    width: 60%;
+    margin: 80px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Heading */
+h2 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Result box */
+#result {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+/* Status styles */
+.status-ok {
+    color: green;
+    font-weight: bold;
+}
+
+.status-bad {
+    color: red;
+    font-weight: bold;
+}
+
+/* Score display */
+.score {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+/* File link */
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Button (optional if you add back button) */
+button {
+    padding: 10px 15px;
+    margin-top: 20px;
+    border: none;
+    background: #007bff;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0056b3;
+}

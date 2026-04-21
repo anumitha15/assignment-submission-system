@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submit Assignment</title>
+       <link rel="stylesheet" href="{{ url_for('static', filename='css/submit.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Submit Assignment</h2>
+
+    <label>Select File</label>
+    <input type="file" id="file">
+
+    <button class="upload-btn" onclick="submitFile()">Upload</button>
+    <button class="back-btn" onclick="goBack()">Back</button>
+</div>
+
+<script src="{{ url_for('static', filename='js/submit.js') }}"></script>
+
+</body>
+</html>
